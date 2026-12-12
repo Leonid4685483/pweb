@@ -146,7 +146,7 @@ footer {
 
 .sb-footer__desc {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
   color: #cbd5e1;
   max-width: 320px;
@@ -175,6 +175,7 @@ footer {
   color: #e2e8f0;
   text-decoration: none;
   font-size: 14px;
+  white-space: nowrap; /* Запрещает перенос текста на новую строку */
   transition: color 0.2s ease;
 }
 
@@ -191,7 +192,7 @@ footer {
   gap: 8px;
   font-size: 14px;
   color: #cbd5e1;
-  margin-bottom: 16px;
+  margin-bottom: 13px;
 }
 
 /* Кнопка возврата наверх */
@@ -214,12 +215,12 @@ footer {
 
 /* Нижняя строка (сабфутер) */
 .sb-footer__bottom {
-  padding-top: 20px;
+  padding-top: 30px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 30px;
   font-size: 13px;
   color: #94a3b8;
 }
