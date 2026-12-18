@@ -4,9 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Подключение favicon -->
-    <link rel="icon" href="sivka-burka.png" type="image/png">
-    <title>Русская народная сказка "Сивка-бурка"</title>
+    <title>Document</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -272,11 +270,48 @@
                     </div>
 
                 </div>
+                <!-- Кнопка для вызова окна -->
+                <button id="openModalBtn" class="skazka-btn">Список литературы</button>
 
                 <!-- Нижняя строка (сабфутер) -->
                 <div class="sb-footer__bottom">
                     <p class="sb-footer__copy">© 2026 Проект «Сивка-Бурка». Создано специально для конкурса.</p>
                     <div class="sb-footer__links">
+                        <!-- Модальное окно (скрыто по умолчанию) -->
+                        <div id="skazkaModal" class="modal-overlay">
+                            <div class="modal-box">
+                                <span id="closeModalBtn" class="modal-close">&times;</span>
+                                <h3 class="modal-title">Список литературы</h3>
+                                <div class="modal-content">
+                                    <p>1. Афанасьев А. Н. «Народные русские сказки». — М., 1855–1863.</p>
+                                    <p>2. Пропп В. Я. «Исторические корни волшебной сказки».</p>
+                                    <p>3. Русские народные сказки / Сост. В. П. Аникин.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <script>
+                            const modal = document.getElementById('skazkaModal');
+                            const openBtn = document.getElementById('openModalBtn');
+                            const closeBtn = document.getElementById('closeModalBtn');
+
+                            // Открыть окно
+                            openBtn.onclick = function () {
+                                modal.style.display = 'flex';
+                            }
+
+                            // Закрыть по нажатию на крестик
+                            closeBtn.onclick = function () {
+                                modal.style.display = 'none';
+                            }
+
+                            // Закрыть при клике вне окна
+                            window.onclick = function (event) {
+                                if (event.target === modal) {
+                                    modal.style.display = 'none';
+                                }
+                            }
+                        </script>
                         <a href="#sources">Список литературы</a>
                         <a href="#credits">Об авторах</a>
                     </div>

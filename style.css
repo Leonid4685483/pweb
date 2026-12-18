@@ -112,144 +112,152 @@ footer {
 
 
 .sb-footer {
-  background-color: #161d2f;
-  color: #e2e8f0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  position: relative;
+    background-color: #161d2f;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    position: relative;
 }
 
 /* Золотисто-огненная полоса сверху */
 .sb-footer__border {
-  height: 4px;
-  background: linear-gradient(90deg, #d62828 0%, #f77f00 50%, #ffd166 100%);
+    height: 4px;
+    background: linear-gradient(90deg, #d62828 0%, #f77f00 50%, #ffd166 100%);
 }
 
 .sb-footer__container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 48px 20px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 20px 24px;
 }
 
 /* Сетка из 4 колонок */
 .sb-footer__grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-  gap: 32px;
-  padding-bottom: 36px;
-  border-bottom: 1px solid rgba(255, 209, 102, 0.2);
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255, 209, 102, 0.2);
 }
 
 .sb-footer__logo {
-  display: inline-block;
-  margin-bottom: 12px;
+    display: inline-block;
+    margin-bottom: 12px;
 }
 
 .sb-footer__desc {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #cbd5e1;
-  max-width: 320px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    max-width: 320px;
 }
 
 .sb-footer__title {
-  margin: 0 0 16px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 18px;
-  color: #ffd166;
-  letter-spacing: 0.5px;
+    margin: 0 0 16px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 18px;
+    color: #ffd166;
+    letter-spacing: 0.5px;
 }
 
-.sb-footer__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.sb-footer__grid {
+    display: grid;
+    /* Автоматическая ширина колонок под длину текста */
+    grid-template-columns: 1.4fr max-content max-content 1.2fr;
+    gap: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255, 209, 102, 0.2);
+}sb-footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .sb-footer__list a,
 .sb-footer__address a,
 .sb-footer__links a {
-  color: #e2e8f0;
-  text-decoration: none;
-  font-size: 14px;
-  white-space: nowrap; /* Запрещает перенос текста на новую строку */
-  transition: color 0.2s ease;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+    /* Запрещает перенос текста на новую строку */
+    transition: color 0.2s ease;
 }
 
 .sb-footer__list a:hover,
 .sb-footer__address a:hover,
 .sb-footer__links a:hover {
-  color: #ffd166;
+    color: #ffd166;
 }
 
 .sb-footer__address {
-  font-style: normal;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-  color: #cbd5e1;
-  margin-bottom: 13px;
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: #cbd5e1;
+    margin-bottom: 13px;
 }
 
 /* Кнопка возврата наверх */
 .sb-footer__up {
-  display: inline-block;
-  padding: 8px 14px;
-  border: 1px solid #ffd166;
-  border-radius: 6px;
-  color: #ffd166;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease;
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid #ffd166;
+    border-radius: 6px;
+    color: #ffd166;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .sb-footer__up:hover {
-  background: #ffd166;
-  color: #161d2f;
+    background: #ffd166;
+    color: #161d2f;
 }
 
 /* Нижняя строка (сабфутер) */
 .sb-footer__bottom {
-  padding-top: 30px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  font-size: 13px;
-  color: #94a3b8;
+    padding-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    font-size: 13px;
+    color: #94a3b8;
 }
 
 .sb-footer__copy {
-  margin: 0;
+    margin: 0;
 }
 
 .sb-footer__links {
-  display: flex;
-  gap: 20px;
+    display: flex;
+    gap: 20px;
 }
 
 /* Адаптация для планшетов */
 @media (max-width: 900px) {
-  .sb-footer__grid {
-    grid-template-columns: 1fr 1fr;
-  }
+    .sb-footer__grid {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 /* Адаптация для смартфонов */
 @media (max-width: 560px) {
-  .sb-footer__grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
+    .sb-footer__grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
 
-  .sb-footer__bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+    .sb-footer__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
