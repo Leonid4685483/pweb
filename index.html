@@ -270,17 +270,36 @@
                     </div>
 
                 </div>
-                <!-- Кнопка для вызова окна -->
-                <button id="openModalBtn" class="skazka-btn">Список литературы</button>
+                
 
                 <!-- Нижняя строка (сабфутер) -->
                 <div class="sb-footer__bottom">
                     <p class="sb-footer__copy">© 2026 Проект «Сивка-Бурка». Создано специально для конкурса.</p>
                     <div class="sb-footer__links">
-                        <!-- Модальное окно (скрыто по умолчанию) -->
-                        <div id="skazkaModal" class="modal-overlay">
+                        
+
+                        <!-- КНОПКИ (видны сразу) -->
+                        <div style="display: flex; gap: 15px; margin: 20px 0;">
+                            <button class="open-modal-btn" data-target="authorsModal">📚 Об авторах</button>
+                            <button class="open-modal-btn" data-target="literatureModal">📖 Список литературы</button>
+                        </div>
+
+                        <!-- МОДАЛЬНОЕ ОКНО 1: Об авторах -->
+                        <div id="authorsModal" class="modal-overlay">
                             <div class="modal-box">
-                                <span id="closeModalBtn" class="modal-close">&times;</span>
+                                <span class="modal-close">&times;</span>
+                                <h3 class="modal-title">Об авторах</h3>
+                                <div class="modal-content">
+                                    <p>Здесь будет текст об авторах проекта.</p>
+                                    <p>Например: Иванов И.И., Петров П.П.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- МОДАЛЬНОЕ ОКНО 2: Список литературы -->
+                        <div id="literatureModal" class="modal-overlay">
+                            <div class="modal-box">
+                                <span class="modal-close">&times;</span>
                                 <h3 class="modal-title">Список литературы</h3>
                                 <div class="modal-content">
                                     <p>1. Афанасьев А. Н. «Народные русские сказки». — М., 1855–1863.</p>
@@ -291,29 +310,42 @@
                         </div>
 
                         <script>
-                            const modal = document.getElementById('skazkaModal');
-                            const openBtn = document.getElementById('openModalBtn');
-                            const closeBtn = document.getElementById('closeModalBtn');
+                            // Находим все кнопки открытия, все крестики и все модальные окна
+                            const openButtons = document.querySelectorAll('.open-modal-btn');
+                            const closeButtons = document.querySelectorAll('.modal-close');
+                            const modals = document.querySelectorAll('.modal-overlay');
 
-                            // Открыть окно
-                            openBtn.onclick = function () {
-                                modal.style.display = 'flex';
-                            }
+                            // 1. Логика открытия
+                            openButtons.forEach(button => {
+                                button.addEventListener('click', () => {
+                                    // Получаем id целевого окна из атрибута data-target
+                                    const targetModalId = button.getAttribute('data-target');
+                                    const targetModal = document.getElementById(targetModalId);
+                                    if (targetModal) {
+                                        targetModal.style.display = 'flex';
+                                    }
+                                });
+                            });
 
-                            // Закрыть по нажатию на крестик
-                            closeBtn.onclick = function () {
-                                modal.style.display = 'none';
-                            }
+                            // 2. Логика закрытия по крестику
+                            closeButtons.forEach(button => {
+                                button.addEventListener('click', () => {
+                                    // Находим ближайшее родительское модальное окно и скрываем его
+                                    const modalToClose = button.closest('.modal-overlay');
+                                    if (modalToClose) {
+                                        modalToClose.style.display = 'none';
+                                    }
+                                });
+                            });
 
-                            // Закрыть при клике вне окна
-                            window.onclick = function (event) {
-                                if (event.target === modal) {
-                                    modal.style.display = 'none';
+                            // 3. Логика закрытия при клике вне окна (по темному фону)
+                            window.addEventListener('click', (event) => {
+                                // Если клик был именно по оверлею (а не по белому блоку внутри)
+                                if (event.target.classList.contains('modal-overlay')) {
+                                    event.target.style.display = 'none';
                                 }
-                            }
+                            });
                         </script>
-                        <a href="#sources">Список литературы</a>
-                        <a href="#credits">Об авторах</a>
                     </div>
                 </div>
             </div>
